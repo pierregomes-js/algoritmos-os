@@ -245,6 +245,7 @@ void escalonaPreemptivo(const char *nome, int modo, int troca) {
  
 
         if (ponteiro->restante == 0) {
+            atualizarEstado(ponteiro, "término", tempo);
             ponteiro->fim = tempo;
            terminadas += 1;
         }
@@ -307,6 +308,7 @@ void RR(int quantum, int troca) {
         prontas(tempo, 1);     // quem chegou durante entra antes de p
  
         if (p->restante == 0) {
+            atualizarEstado(p, "término", tempo);
             p->fim = tempo;
             feitas += 1;
         } else {
